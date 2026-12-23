@@ -165,7 +165,7 @@ jobs:
           rpmbuild --define "_topdir $RPM_BUILD_ROOT" -bb "$RPM_BUILD_ROOT/SPECS/piliplus.spec"
 
           printf "移动生成的 RPM...\n"
-          find "$RPM_BUILD_ROOT/RPMS" -name "*.rpm" -exec mv {} "PiliPlusX_linux_${{ env.version }}_amd64.rpm" \;
+          find "$RPM_BUILD_ROOT/RPMS" -name "*.rpm" ! -name "*debuginfo*" -exec mv {} "PiliPlusX_linux_${{ env.version }}_amd64.rpm" \;
 
           printf "完成: PiliPlusX_linux_%s_amd64.rpm\n" "${{ env.version }}"
         shell: bash
