@@ -1,16 +1,16 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/common/widgets/button/icon_button.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/common/widgets/progress_bar/segment_progress_bar.dart';
+import 'package:PiliPlusX/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlusX/common/widgets/view_sliver_safe_area.dart';
+import 'package:PiliPlusX/pages/common/slide/common_slide_page.dart';
+import 'package:PiliPlusX/pages/video/controller.dart';
+import 'package:PiliPlusX/plugin/pl_player/controller.dart';
+import 'package:PiliPlusX/utils/duration_utils.dart';
+import 'package:PiliPlusX/utils/scroll_offset_helper.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,15 +1,15 @@
-import 'package:PiliPlus/common/style.dart' as common_style;
-import 'package:PiliPlus/models/dynamics/eva3_comment.dart';
-import 'package:PiliPlus/models/dynamics/eva3_opus.dart';
-import 'package:PiliPlus/models/dynamics/eva3_toy.dart';
-import 'package:PiliPlus/models/dynamics/eva3_user.dart';
-import 'package:PiliPlus/models/dynamics/eva3_video.dart';
-import 'package:PiliPlus/models/dynamics/eva3_vote.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/models/dynamics/vote_model.dart';
-import 'package:PiliPlus/utils/color_utils.dart';
-import 'package:PiliPlus/utils/parse_int.dart';
-import 'package:PiliPlus/utils/parse_string.dart';
+import 'package:PiliPlusX/common/style.dart' as common_style;
+import 'package:PiliPlusX/models/dynamics/eva3_comment.dart';
+import 'package:PiliPlusX/models/dynamics/eva3_opus.dart';
+import 'package:PiliPlusX/models/dynamics/eva3_toy.dart';
+import 'package:PiliPlusX/models/dynamics/eva3_user.dart';
+import 'package:PiliPlusX/models/dynamics/eva3_video.dart';
+import 'package:PiliPlusX/models/dynamics/eva3_vote.dart';
+import 'package:PiliPlusX/models/dynamics/result.dart';
+import 'package:PiliPlusX/models/dynamics/vote_model.dart';
+import 'package:PiliPlusX/utils/color_utils.dart';
+import 'package:PiliPlusX/utils/parse_int.dart';
+import 'package:PiliPlusX/utils/parse_string.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, Brightness;
 
 class ArticleContentModel {

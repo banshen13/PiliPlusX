@@ -1,14 +1,14 @@
-import 'package:PiliPlus/http/dynamics.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/msg.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/pages/common/common_controller.dart';
-import 'package:PiliPlus/pages/common/common_list_controller.dart';
-import 'package:PiliPlus/pages/dynamics/controller.dart';
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/services/account_service.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
+import 'package:PiliPlusX/http/dynamics.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/http/msg.dart';
+import 'package:PiliPlusX/models/common/dynamic/dynamics_type.dart';
+import 'package:PiliPlusX/models/dynamics/result.dart';
+import 'package:PiliPlusX/pages/common/common_controller.dart';
+import 'package:PiliPlusX/pages/common/common_list_controller.dart';
+import 'package:PiliPlusX/pages/dynamics/controller.dart';
+import 'package:PiliPlusX/pages/main/controller.dart';
+import 'package:PiliPlusX/services/account_service.dart';
+import 'package:PiliPlusX/utils/extension/scroll_controller_ext.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 

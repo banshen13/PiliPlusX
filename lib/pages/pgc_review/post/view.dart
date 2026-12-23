@@ -1,7 +1,7 @@
-import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
-import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
-import 'package:PiliPlus/http/pgc.dart';
-import 'package:PiliPlus/utils/accounts.dart';
+import 'package:PiliPlusX/common/widgets/icon/custom_icons.dart';
+import 'package:PiliPlusX/common/widgets/view_insets_safe_area.dart';
+import 'package:PiliPlusX/http/pgc.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';

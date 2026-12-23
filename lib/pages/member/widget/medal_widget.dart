@@ -1,6 +1,6 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/models_new/live/live_medal_wall/uinfo_medal.dart';
-import 'package:PiliPlus/utils/color_utils.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/models_new/live/live_medal_wall/uinfo_medal.dart';
+import 'package:PiliPlusX/utils/color_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _kFontSize = 10.0;

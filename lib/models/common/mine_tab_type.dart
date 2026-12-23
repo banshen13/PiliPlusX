@@ -1,4 +1,4 @@
-import 'package:PiliPlus/models/common/enum_with_label.dart';
+import 'package:PiliPlusX/models/common/enum_with_label.dart';
 
 enum MineTabType implements EnumWithLabel {
   favorite('我的收藏'),

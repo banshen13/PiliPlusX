@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/http/dynamics.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/common/widgets/gesture/tap_gesture_recognizer.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/common/widgets/selection_text.dart';
+import 'package:PiliPlusX/http/dynamics.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/models/dynamics/result.dart';
+import 'package:PiliPlusX/pages/dynamics/widgets/vote.dart';
+import 'package:PiliPlusX/utils/app_scheme.dart';
+import 'package:PiliPlusX/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

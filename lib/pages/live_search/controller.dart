@@ -1,9 +1,9 @@
-import 'package:PiliPlus/models/common/live/live_search_type.dart';
-import 'package:PiliPlus/pages/live_search/child/controller.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/id_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/models/common/live/live_search_type.dart';
+import 'package:PiliPlusX/pages/live_search/child/controller.dart';
+import 'package:PiliPlusX/utils/extension/scroll_controller_ext.dart';
+import 'package:PiliPlusX/utils/id_utils.dart';
+import 'package:PiliPlusX/utils/page_utils.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

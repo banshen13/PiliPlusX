@@ -1,10 +1,10 @@
-import 'package:PiliPlus/models_new/live/live_medal_wall/uinfo_medal.dart';
-import 'package:PiliPlus/models_new/live/live_superchat/user_info.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/parse_int.dart';
-import 'package:PiliPlus/utils/parse_string.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/models_new/live/live_medal_wall/uinfo_medal.dart';
+import 'package:PiliPlusX/models_new/live/live_superchat/user_info.dart';
+import 'package:PiliPlusX/utils/bili_utils.dart';
+import 'package:PiliPlusX/utils/global_data.dart';
+import 'package:PiliPlusX/utils/parse_int.dart';
+import 'package:PiliPlusX/utils/parse_string.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 
 class SuperChatItem {
   int id;

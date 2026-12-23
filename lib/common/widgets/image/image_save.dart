@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/http/user.dart';
-import 'package:PiliPlus/pages/common/publish/publish_route.dart';
-import 'package:PiliPlus/utils/image_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/common/widgets/button/icon_button.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/common/widgets/selection_text.dart';
+import 'package:PiliPlusX/http/user.dart';
+import 'package:PiliPlusX/pages/common/publish/publish_route.dart';
+import 'package:PiliPlusX/utils/image_utils.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox, BoxHitTestResult;
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';

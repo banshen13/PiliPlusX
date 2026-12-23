@@ -1,19 +1,19 @@
 import 'dart:async' show StreamSubscription;
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/episode.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/section.dart';
-import 'package:PiliPlus/models_new/video/video_detail/episode.dart'
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/common/widgets/badge.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/models_new/pgc/pgc_info_model/episode.dart';
+import 'package:PiliPlusX/models_new/pgc/pgc_info_model/section.dart';
+import 'package:PiliPlusX/models_new/video/video_detail/episode.dart'
     hide EpisodeItem;
-import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:PiliPlusX/pages/video/introduction/pgc/controller.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/app_scheme.dart';
+import 'package:PiliPlusX/utils/duration_utils.dart';
+import 'package:PiliPlusX/utils/extension/iterable_ext.dart';
+import 'package:PiliPlusX/utils/extension/scroll_controller_ext.dart';
+import 'package:PiliPlusX/utils/scroll_offset_helper.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';

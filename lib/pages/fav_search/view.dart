@@ -1,13 +1,13 @@
-import 'package:PiliPlus/models/common/fav_order_type.dart';
-import 'package:PiliPlus/models_new/fav/fav_detail/data.dart';
-import 'package:PiliPlus/models_new/fav/fav_detail/media.dart';
-import 'package:PiliPlus/pages/common/search/common_search_page.dart';
-import 'package:PiliPlus/pages/fav_detail/widget/fav_video_card.dart';
-import 'package:PiliPlus/pages/fav_search/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/request_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/models/common/fav_order_type.dart';
+import 'package:PiliPlusX/models_new/fav/fav_detail/data.dart';
+import 'package:PiliPlusX/models_new/fav/fav_detail/media.dart';
+import 'package:PiliPlusX/pages/common/search/common_search_page.dart';
+import 'package:PiliPlusX/pages/fav_detail/widget/fav_video_card.dart';
+import 'package:PiliPlusX/pages/fav_search/controller.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/grid.dart';
+import 'package:PiliPlusX/utils/request_utils.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

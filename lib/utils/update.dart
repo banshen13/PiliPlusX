@@ -1,14 +1,14 @@
 import 'dart:io' show Platform;
 
-import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/browser_ua.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlusX/build_config.dart';
+import 'package:PiliPlusX/common/constants.dart';
+import 'package:PiliPlusX/http/api.dart';
+import 'package:PiliPlusX/http/browser_ua.dart';
+import 'package:PiliPlusX/http/init.dart';
+import 'package:PiliPlusX/utils/accounts/account.dart';
+import 'package:PiliPlusX/utils/page_utils.dart';
+import 'package:PiliPlusX/utils/storage.dart';
+import 'package:PiliPlusX/utils/storage_key.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;

@@ -1,6 +1,6 @@
-import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/grpc/audio.dart';
-import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pb.dart'
+import 'package:PiliPlusX/common/widgets/dialog/simple_dialog_option.dart';
+import 'package:PiliPlusX/grpc/audio.dart';
+import 'package:PiliPlusX/grpc/bilibili/app/listener/v1.pb.dart'
     show
         DetailItem,
         PlayURLResp,
@@ -9,29 +9,29 @@ import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pb.dart'
         ListOrder,
         DashItem,
         ResponseUrl;
-import 'package:PiliPlus/http/constants.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/audio/base_controller.dart';
-import 'package:PiliPlus/pages/common/common_intro_controller.dart'
+import 'package:PiliPlusX/http/constants.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/pages/audio/base_controller.dart';
+import 'package:PiliPlusX/pages/common/common_intro_controller.dart'
     show FavMixin;
-import 'package:PiliPlus/pages/dynamics_repost/view.dart';
-import 'package:PiliPlus/pages/main_reply/view.dart';
-import 'package:PiliPlus/pages/sponsor_block/block_mixin.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/triple_mixin.dart';
-import 'package:PiliPlus/services/service_locator.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/connectivity_utils.dart';
-import 'package:PiliPlus/utils/extension/context_ext.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/id_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/share_utils.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/utils.dart';
-import 'package:PiliPlus/utils/video_utils.dart';
+import 'package:PiliPlusX/pages/dynamics_repost/view.dart';
+import 'package:PiliPlusX/pages/main_reply/view.dart';
+import 'package:PiliPlusX/pages/sponsor_block/block_mixin.dart';
+import 'package:PiliPlusX/pages/video/introduction/ugc/widgets/triple_mixin.dart';
+import 'package:PiliPlusX/services/service_locator.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/connectivity_utils.dart';
+import 'package:PiliPlusX/utils/extension/context_ext.dart';
+import 'package:PiliPlusX/utils/extension/iterable_ext.dart';
+import 'package:PiliPlusX/utils/extension/num_ext.dart';
+import 'package:PiliPlusX/utils/global_data.dart';
+import 'package:PiliPlusX/utils/id_utils.dart';
+import 'package:PiliPlusX/utils/page_utils.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
+import 'package:PiliPlusX/utils/share_utils.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
+import 'package:PiliPlusX/utils/utils.dart';
+import 'package:PiliPlusX/utils/video_utils.dart';
 import 'package:fixnum/fixnum.dart' show Int64;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';

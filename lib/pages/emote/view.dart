@@ -1,17 +1,17 @@
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/emote_tooltip_builder.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:PiliPlusX/common/widgets/button/icon_button.dart';
+import 'package:PiliPlusX/common/widgets/emote_tooltip_builder.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/common/widgets/loading_widget/loading_widget.dart';
+import 'package:PiliPlusX/common/widgets/scroll_physics.dart'
     show tabBarView, platformClampingPhysics;
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/image_type.dart';
-import 'package:PiliPlus/models_new/emote/emote.dart';
-import 'package:PiliPlus/models_new/emote/package.dart';
-import 'package:PiliPlus/pages/emote/controller.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:PiliPlusX/common/widgets/view_safe_area.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/models/common/image_type.dart';
+import 'package:PiliPlusX/models_new/emote/emote.dart';
+import 'package:PiliPlusX/models_new/emote/package.dart';
+import 'package:PiliPlusX/pages/emote/controller.dart';
+import 'package:PiliPlusX/utils/extension/theme_ext.dart';
+import 'package:PiliPlusX/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

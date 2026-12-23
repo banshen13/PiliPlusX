@@ -1,9 +1,9 @@
-import 'package:PiliPlus/http/fan.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/video.dart';
-import 'package:PiliPlus/models_new/follow/data.dart';
-import 'package:PiliPlus/pages/follow_type/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
+import 'package:PiliPlusX/http/fan.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/http/video.dart';
+import 'package:PiliPlusX/models_new/follow/data.dart';
+import 'package:PiliPlusX/pages/follow_type/controller.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 

@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:PiliPlus/common/widgets/route_aware_mixin.dart'
+import 'package:PiliPlusX/common/widgets/route_aware_mixin.dart'
     show routeObserver;
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/http/browser_ua.dart';
-import 'package:PiliPlus/main.dart' show webViewEnvironment;
-import 'package:PiliPlus/models/common/webview_menu_type.dart';
-import 'package:PiliPlus/plugin/linux_webview.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/linux_cookie_manager.dart';
-import 'package:PiliPlus/utils/login_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/common/widgets/selection_text.dart';
+import 'package:PiliPlusX/http/browser_ua.dart';
+import 'package:PiliPlusX/main.dart' show webViewEnvironment;
+import 'package:PiliPlusX/models/common/webview_menu_type.dart';
+import 'package:PiliPlusX/plugin/linux_webview.dart';
+import 'package:PiliPlusX/utils/app_scheme.dart';
+import 'package:PiliPlusX/utils/extension/num_ext.dart';
+import 'package:PiliPlusX/utils/extension/string_ext.dart';
+import 'package:PiliPlusX/utils/linux_cookie_manager.dart';
+import 'package:PiliPlusX/utils/login_utils.dart';
+import 'package:PiliPlusX/utils/page_utils.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -216,12 +216,12 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
 document.addEventListener('click', function(e) {
   var finishBtn = e.target && e.target.closest ? e.target.closest('.finish-btn') : null;
   if (finishBtn) {
-    window.PiliPlus.postMessage('finishButtonClicked');
+    window.PiliPlusX.postMessage('finishButtonClicked');
     return;
   }
   var infoBar = e.target && e.target.closest ? e.target.closest('.info-bar') : null;
   if (infoBar) {
-    window.PiliPlus.postMessage('infoBarClicked');
+    window.PiliPlusX.postMessage('infoBarClicked');
     return;
   }
 }, true);

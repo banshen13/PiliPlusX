@@ -1,8 +1,8 @@
-import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
-import 'package:PiliPlus/models_new/follow/list.dart';
-import 'package:PiliPlus/pages/share/view.dart' show UserModel;
-import 'package:PiliPlus/utils/feed_back.dart';
-import 'package:PiliPlus/utils/request_utils.dart';
+import 'package:PiliPlusX/common/widgets/pendant_avatar.dart';
+import 'package:PiliPlusX/models_new/follow/list.dart';
+import 'package:PiliPlusX/pages/share/view.dart' show UserModel;
+import 'package:PiliPlusX/utils/feed_back.dart';
+import 'package:PiliPlusX/utils/request_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

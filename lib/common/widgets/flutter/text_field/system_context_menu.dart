@@ -7,7 +7,7 @@
 /// @docImport 'package:flutter/material.dart';
 library;
 
-import 'package:PiliPlus/common/widgets/flutter/text_field/editable_text.dart';
+import 'package:PiliPlusX/common/widgets/flutter/text_field/editable_text.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart'
     show SystemContextMenuController, IOSSystemContextMenuItemData;

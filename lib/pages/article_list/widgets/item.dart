@@ -1,9 +1,9 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
-import 'package:PiliPlus/models/common/stat_type.dart';
-import 'package:PiliPlus/models_new/article/article_list/article.dart';
-import 'package:PiliPlus/pages/article/view.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/common/widgets/stat/stat.dart';
+import 'package:PiliPlusX/models/common/stat_type.dart';
+import 'package:PiliPlusX/models_new/article/article_list/article.dart';
+import 'package:PiliPlusX/pages/article/view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ArticleListItem extends StatelessWidget {

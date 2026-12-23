@@ -1,26 +1,26 @@
 /*
- * This file is part of PiliPlus
+ * This file is part of PiliPlusX
  *
- * PiliPlus is free software: you can redistribute it and/or modify
+ * PiliPlusX is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * PiliPlus is distributed in the hope that it will be useful,
+ * PiliPlusX is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with PiliPlus.  If not, see <https://www.gnu.org/licenses/>.
+ * along with PiliPlusX.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 import 'dart:async' show Timer, StreamSubscription;
 
-import 'package:PiliPlus/common/widgets/marquee.dart' show ContextSingleTicker;
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/services/logger.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlusX/common/widgets/marquee.dart' show ContextSingleTicker;
+import 'package:PiliPlusX/plugin/pl_player/controller.dart';
+import 'package:PiliPlusX/services/logger.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/foundation.dart';

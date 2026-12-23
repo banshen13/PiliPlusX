@@ -1,24 +1,24 @@
 /*
- * This file is part of PiliPlus
+ * This file is part of PiliPlusX
  *
- * PiliPlus is free software: you can redistribute it and/or modify
+ * PiliPlusX is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * PiliPlus is distributed in the hope that it will be useful,
+ * PiliPlusX is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with PiliPlus.  If not, see <https://www.gnu.org/licenses/>.
+ * along with PiliPlusX.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 // ignore_for_file: library_private_types_in_public_api
 
-import 'package:PiliPlus/common/widgets/slotted_helper.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
+import 'package:PiliPlusX/common/widgets/slotted_helper.dart';
+import 'package:PiliPlusX/utils/extension/num_ext.dart';
 import 'package:flutter/foundation.dart' show clampDouble;
 import 'package:flutter/gestures.dart' show TapGestureRecognizer, HitTestTarget;
 import 'package:flutter/rendering.dart'

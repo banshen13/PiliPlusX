@@ -1,6 +1,6 @@
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/triple_widget.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlusX/pages/video/introduction/ugc/widgets/triple_widget.dart';
+import 'package:PiliPlusX/utils/extension/theme_ext.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ActionItem extends StatelessWidget {

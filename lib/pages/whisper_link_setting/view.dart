@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/msg/im_user_infos/datum.dart';
-import 'package:PiliPlus/models_new/msg/msg_dnd/uid_setting.dart';
-import 'package:PiliPlus/models_new/msg/session_ss/data.dart';
-import 'package:PiliPlus/pages/whisper_link_setting/controller.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/common/widgets/pendant_avatar.dart';
+import 'package:PiliPlusX/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlusX/common/widgets/view_sliver_safe_area.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/models_new/msg/im_user_infos/datum.dart';
+import 'package:PiliPlusX/models_new/msg/msg_dnd/uid_setting.dart';
+import 'package:PiliPlusX/models_new/msg/session_ss/data.dart';
+import 'package:PiliPlusX/pages/whisper_link_setting/controller.dart';
+import 'package:PiliPlusX/utils/extension/theme_ext.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

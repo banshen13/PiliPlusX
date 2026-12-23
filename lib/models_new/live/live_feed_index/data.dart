@@ -1,5 +1,5 @@
-import 'package:PiliPlus/models_new/live/live_feed_index/card_list.dart';
-import 'package:PiliPlus/utils/global_data.dart';
+import 'package:PiliPlusX/models_new/live/live_feed_index/card_list.dart';
+import 'package:PiliPlusX/utils/global_data.dart';
 
 class LiveIndexData {
   List<LiveCardList>? cardList;

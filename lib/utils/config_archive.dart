@@ -3,20 +3,20 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
+import 'package:PiliPlusX/build_config.dart';
+import 'package:PiliPlusX/common/constants.dart';
+import 'package:PiliPlusX/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
-import 'package:PiliPlus/pages/my_reply/view.dart';
-import 'package:PiliPlus/pages/search/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/device_utils.dart';
-import 'package:PiliPlus/utils/font_utils.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/parse_int.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlusX/pages/my_reply/view.dart';
+import 'package:PiliPlusX/pages/search/controller.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/device_utils.dart';
+import 'package:PiliPlusX/utils/font_utils.dart';
+import 'package:PiliPlusX/utils/global_data.dart';
+import 'package:PiliPlusX/utils/parse_int.dart';
+import 'package:PiliPlusX/utils/storage.dart';
+import 'package:PiliPlusX/utils/storage_key.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:archive/archive.dart';
 import 'package:get/get.dart';
 

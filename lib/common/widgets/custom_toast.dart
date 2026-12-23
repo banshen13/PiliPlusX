@@ -1,5 +1,5 @@
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlusX/common/widgets/view_safe_area.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CustomToast extends StatelessWidget {

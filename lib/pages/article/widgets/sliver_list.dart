@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'package:PiliPlus/pages/article/widgets/sliver_to_box_adapter.dart'
+import 'package:PiliPlusX/pages/article/widgets/sliver_to_box_adapter.dart'
     show ArticleRenderSliverMixin;
 import 'package:flutter/rendering.dart' show RenderSliverList;
 import 'package:flutter/widgets.dart';

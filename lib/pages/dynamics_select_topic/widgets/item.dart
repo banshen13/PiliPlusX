@@ -1,6 +1,6 @@
-import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
-import 'package:PiliPlus/models_new/dynamic/dyn_topic_top/topic_item.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:PiliPlusX/common/widgets/icon/custom_icons.dart';
+import 'package:PiliPlusX/models_new/dynamic/dyn_topic_top/topic_item.dart';
+import 'package:PiliPlusX/utils/num_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DynTopicItem extends StatelessWidget {

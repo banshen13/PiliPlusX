@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/models/common/enum_with_label.dart';
-import 'package:PiliPlus/pages/setting/widgets/normal_item.dart';
-import 'package:PiliPlus/pages/setting/widgets/popup_item.dart';
-import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
-import 'package:PiliPlus/pages/setting/widgets/switch_item.dart';
-import 'package:PiliPlus/utils/storage.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/models/common/enum_with_label.dart';
+import 'package:PiliPlusX/pages/setting/widgets/normal_item.dart';
+import 'package:PiliPlusX/pages/setting/widgets/popup_item.dart';
+import 'package:PiliPlusX/pages/setting/widgets/select_dialog.dart';
+import 'package:PiliPlusX/pages/setting/widgets/switch_item.dart';
+import 'package:PiliPlusX/utils/storage.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';

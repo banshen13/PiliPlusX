@@ -1,11 +1,11 @@
-import 'package:PiliPlus/common/skeleton/video_card_v.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/models/search/result.dart';
-import 'package:PiliPlus/pages/search_panel/controller.dart';
-import 'package:PiliPlus/pages/search_panel/live/widgets/item.dart';
-import 'package:PiliPlus/pages/search_panel/view.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:PiliPlusX/common/skeleton/video_card_v.dart';
+import 'package:PiliPlusX/common/sliver_single_child_delegate.dart';
+import 'package:PiliPlusX/common/style.dart';
+import 'package:PiliPlusX/models/search/result.dart';
+import 'package:PiliPlusX/pages/search_panel/controller.dart';
+import 'package:PiliPlusX/pages/search_panel/live/widgets/item.dart';
+import 'package:PiliPlusX/pages/search_panel/view.dart';
+import 'package:PiliPlusX/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

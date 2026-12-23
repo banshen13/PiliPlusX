@@ -1,6 +1,6 @@
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlusX/utils/storage.dart';
+import 'package:PiliPlusX/utils/storage_key.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,19 +1,19 @@
 import 'dart:async' show Timer, StreamSubscription;
 
-import 'package:PiliPlus/pages/sponsor_block/block_mixin.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
-import 'package:PiliPlus/plugin/pl_player/models/play_status.dart';
-import 'package:PiliPlus/services/service_locator.dart';
-import 'package:PiliPlus/services/shutdown_timer_service.dart'
+import 'package:PiliPlusX/pages/sponsor_block/block_mixin.dart';
+import 'package:PiliPlusX/pages/video/controller.dart';
+import 'package:PiliPlusX/plugin/pl_player/controller.dart';
+import 'package:PiliPlusX/plugin/pl_player/models/play_repeat.dart';
+import 'package:PiliPlusX/plugin/pl_player/models/play_status.dart';
+import 'package:PiliPlusX/services/service_locator.dart';
+import 'package:PiliPlusX/services/shutdown_timer_service.dart'
     show shutdownTimerService;
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/video_utils.dart' show playerHeaders;
+import 'package:PiliPlusX/utils/extension/num_ext.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
+import 'package:PiliPlusX/utils/storage.dart';
+import 'package:PiliPlusX/utils/storage_key.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
+import 'package:PiliPlusX/utils/video_utils.dart' show playerHeaders;
 import 'package:flutter/widgets.dart'
     show AnimationController, TickerProvider, BuildContext;
 import 'package:get/get.dart';

@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/model_hot_video_item.dart';
-import 'package:PiliPlus/pages/video/related/controller.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:PiliPlusX/common/widgets/loading_widget/http_error.dart';
+import 'package:PiliPlusX/common/widgets/video_card/video_card_h.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/models/model_hot_video_item.dart';
+import 'package:PiliPlusX/pages/video/related/controller.dart';
+import 'package:PiliPlusX/utils/extension/get_ext.dart';
+import 'package:PiliPlusX/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

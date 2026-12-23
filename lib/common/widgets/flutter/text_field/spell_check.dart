@@ -7,7 +7,7 @@
 /// @docImport 'editable_text.dart';
 library;
 
-import 'package:PiliPlus/common/widgets/flutter/text_field/editable_text.dart'
+import 'package:PiliPlusX/common/widgets/flutter/text_field/editable_text.dart'
     show EditableTextContextMenuBuilder;
 import 'package:flutter/foundation.dart' show immutable, objectRuntimeType;
 import 'package:flutter/rendering.dart' show Color, TextStyle;

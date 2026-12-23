@@ -1,6 +1,6 @@
-import 'package:PiliPlus/models/model_owner.dart';
-import 'package:PiliPlus/models_new/video/video_detail/dimension.dart';
-import 'package:PiliPlus/models_new/video/video_detail/stat.dart';
+import 'package:PiliPlusX/models/model_owner.dart';
+import 'package:PiliPlusX/models_new/video/video_detail/dimension.dart';
+import 'package:PiliPlusX/models_new/video/video_detail/stat.dart';
 
 class Arc {
   int? aid;

@@ -1,6 +1,6 @@
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
+import 'package:PiliPlusX/common/assets.dart';
+import 'package:PiliPlusX/common/widgets/selection_text.dart';
+import 'package:PiliPlusX/common/widgets/view_safe_area.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,12 +1,12 @@
 import 'dart:async' show Timer;
 import 'dart:io' show Platform;
 
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/utils/desktop/tray_controller.dart';
-import 'package:PiliPlus/utils/device_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlusX/plugin/pl_player/controller.dart';
+import 'package:PiliPlusX/utils/desktop/tray_controller.dart';
+import 'package:PiliPlusX/utils/device_utils.dart';
+import 'package:PiliPlusX/utils/storage.dart';
+import 'package:PiliPlusX/utils/storage_key.dart';
+import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:nativeapi/nativeapi.dart';
 
 class WindowController {

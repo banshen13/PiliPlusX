@@ -1,7 +1,7 @@
-import 'package:PiliPlus/http/live.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/live/live_info_by_user/shield_user_list.dart';
-import 'package:PiliPlus/pages/live_room/controller.dart';
+import 'package:PiliPlusX/http/live.dart';
+import 'package:PiliPlusX/http/loading_state.dart';
+import 'package:PiliPlusX/models_new/live/live_info_by_user/shield_user_list.dart';
+import 'package:PiliPlusX/pages/live_room/controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

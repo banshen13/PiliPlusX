@@ -1,15 +1,15 @@
 // edit from package:dio_cookie_manager
 import 'dart:io';
 
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/constants.dart';
-import 'package:PiliPlus/models/common/account_type.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/accounts/api_type.dart';
-import 'package:PiliPlus/utils/app_sign.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlusX/http/api.dart';
+import 'package:PiliPlusX/http/constants.dart';
+import 'package:PiliPlusX/models/common/account_type.dart';
+import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/accounts/account.dart';
+import 'package:PiliPlusX/utils/accounts/api_type.dart';
+import 'package:PiliPlusX/utils/app_sign.dart';
+import 'package:PiliPlusX/utils/extension/string_ext.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;

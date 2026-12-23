@@ -1,10 +1,10 @@
-import 'package:PiliPlus/models_new/history/data.dart';
-import 'package:PiliPlus/models_new/history/list.dart';
-import 'package:PiliPlus/pages/common/search/common_search_page.dart';
-import 'package:PiliPlus/pages/history/widgets/item.dart';
-import 'package:PiliPlus/pages/history_search/controller.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/models_new/history/data.dart';
+import 'package:PiliPlusX/models_new/history/list.dart';
+import 'package:PiliPlusX/pages/common/search/common_search_page.dart';
+import 'package:PiliPlusX/pages/history/widgets/item.dart';
+import 'package:PiliPlusX/pages/history_search/controller.dart';
+import 'package:PiliPlusX/utils/grid.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

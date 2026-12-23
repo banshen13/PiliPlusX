@@ -1,5 +1,5 @@
-import 'package:PiliPlus/models/common/later_view_type.dart';
-import 'package:PiliPlus/pages/common/play_all_btn_mixin.dart';
+import 'package:PiliPlusX/models/common/later_view_type.dart';
+import 'package:PiliPlusX/pages/common/play_all_btn_mixin.dart';
 import 'package:get/get.dart';
 
 class LaterBaseController extends GetxController with PlayAllBtnMixin {

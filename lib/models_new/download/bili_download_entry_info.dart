@@ -1,18 +1,18 @@
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/models/common/video/base_quality.dart';
-import 'package:PiliPlus/models/common/video/video_type.dart';
-import 'package:PiliPlus/models/video/play/url.dart' show Volume;
-import 'package:PiliPlus/models_new/download/download_info.dart';
-import 'package:PiliPlus/models_new/sponsor_block/segment_item.dart';
-import 'package:PiliPlus/models_new/video/video_play_info/subtitle.dart';
-import 'package:PiliPlus/models_new/video/video_play_info/view_point.dart';
-import 'package:PiliPlus/pages/audio/view.dart';
-import 'package:PiliPlus/pages/common/multi_select/base.dart'
+import 'package:PiliPlusX/common/widgets/badge.dart';
+import 'package:PiliPlusX/models/common/video/base_quality.dart';
+import 'package:PiliPlusX/models/common/video/video_type.dart';
+import 'package:PiliPlusX/models/video/play/url.dart' show Volume;
+import 'package:PiliPlusX/models_new/download/download_info.dart';
+import 'package:PiliPlusX/models_new/sponsor_block/segment_item.dart';
+import 'package:PiliPlusX/models_new/video/video_play_info/subtitle.dart';
+import 'package:PiliPlusX/models_new/video/video_play_info/view_point.dart';
+import 'package:PiliPlusX/pages/audio/view.dart';
+import 'package:PiliPlusX/pages/common/multi_select/base.dart'
     show MultiSelectData;
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlusX/utils/page_utils.dart';
+import 'package:PiliPlusX/utils/path_utils.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
+import 'package:PiliPlusX/utils/utils.dart';
 import 'package:get/route_manager.dart';
 import 'package:material_ui/material_ui.dart';
 

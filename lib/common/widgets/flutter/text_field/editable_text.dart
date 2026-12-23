@@ -21,11 +21,11 @@ import 'dart:io' show Platform;
 import 'dart:math' as math;
 import 'dart:ui' as ui hide TextStyle;
 
-import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';
-import 'package:PiliPlus/common/widgets/flutter/text_field/editable.dart';
-import 'package:PiliPlus/common/widgets/flutter/text_field/spell_check.dart';
-import 'package:PiliPlus/common/widgets/flutter/text_field/text_selection.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlusX/common/widgets/flutter/text_field/controller.dart';
+import 'package:PiliPlusX/common/widgets/flutter/text_field/editable.dart';
+import 'package:PiliPlusX/common/widgets/flutter/text_field/spell_check.dart';
+import 'package:PiliPlusX/common/widgets/flutter/text_field/text_selection.dart';
+import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, listEquals, clampDouble, kReleaseMode;
 import 'package:flutter/gestures.dart' show DragStartBehavior;

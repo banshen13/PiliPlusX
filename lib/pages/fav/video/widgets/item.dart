@@ -1,7 +1,7 @@
-import 'package:PiliPlus/common/widgets/image/image_save.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
+import 'package:PiliPlusX/common/widgets/image/image_save.dart';
+import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlusX/models_new/fav/fav_folder/list.dart';
+import 'package:PiliPlusX/utils/bili_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FavVideoItem extends StatelessWidget {
