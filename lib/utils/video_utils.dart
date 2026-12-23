@@ -108,7 +108,12 @@ abstract final class VideoUtils {
                   queryParameters: {'url': mcdnTf},
                 ).toString()
         : Uri.parse(mcdnUpgcxcode)
-              .replace(host: defaultCDNService.host ?? CDNService.ali.host)
+              // mcdn/PCDN URLs carry a non-standard port (e.g. :4483) that
+              // does not answer on the rewritten mirror host; reset it to 443.
+              .replace(
+                host: defaultCDNService.host ?? CDNService.ali.host,
+                port: 443,
+              )
               .toString();
   }
 

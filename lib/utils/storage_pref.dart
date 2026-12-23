@@ -342,10 +342,17 @@ abstract final class Pref {
   static bool get blockToast =>
       _setting.get(SettingBoxKey.blockToast, defaultValue: true);
 
-  static String get blockServer => _setting.get(
-    SettingBoxKey.blockServer,
-    defaultValue: SponsorBlockApi.server,
-  );
+  static String get blockServer {
+    final server = _setting.get(
+      SettingBoxKey.blockServer,
+      defaultValue: SponsorBlockApi.server,
+    );
+    if (server == SponsorBlockApi.server) return server;
+    // The old sponsor block servers have been taken offline; migrate any
+    // saved custom/legacy address to the official server.
+    _setting.put(SettingBoxKey.blockServer, SponsorBlockApi.server);
+    return SponsorBlockApi.server;
+  }
 
   static bool get blockTrack =>
       _setting.get(SettingBoxKey.blockTrack, defaultValue: !kDebugMode);
