@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
-import 'package:win32/win32.dart' as kernel32;
 
 /// 多窗口：Windows 上以 `--new-window <url>` 启动新进程，直接打开指定视频。
 class DesktopNewWindow {
@@ -20,6 +19,9 @@ class DesktopNewWindow {
 
   /// 新窗口实例自己的存储目录（主窗口进程持有 Hive 文件锁，需独立目录）
   static String? _storageDir;
+
+  /// 新窗口运行期间一直占着 `window.lock` 的句柄，用来判断这个窗口是否还活着
+  static RandomAccessFile? _lockFile;
 
   static void init(List<String> args) {
     if (!isSupported) return;
@@ -59,10 +61,50 @@ class DesktopNewWindow {
           }
         }
       }
+      _acquireLock(dir);
       _storageDir = dir;
       return dir;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// 创建并独占锁定 `window.lock`，进程活着就一直攥着不放
+  static void _acquireLock(String dir) {
+    try {
+      final raf = File(
+        path.join(dir, 'window.lock'),
+      ).openSync(mode: FileMode.write);
+      raf.lockSync(FileLock.exclusive);
+      _lockFile = raf;
+    } catch (_) {}
+  }
+
+  /// 看一个 `window_<pid>` 目录对应的窗口进程是否还活着：
+  /// 能锁上它的 window.lock 就说明那个进程已经不在了
+  static bool _isWindowAlive(Directory dir) {
+    final lockFile = File(path.join(dir.path, 'window.lock'));
+    if (!lockFile.existsSync()) return false;
+    RandomAccessFile raf;
+    try {
+      raf = lockFile.openSync(mode: FileMode.append);
+    } catch (_) {
+      return true;
+    }
+    try {
+      raf.lockSync(FileLock.exclusive);
+      try {
+        raf.unlockSync();
+      } catch (_) {}
+      try {
+        raf.closeSync();
+      } catch (_) {}
+      return false;
+    } catch (_) {
+      try {
+        raf.closeSync();
+      } catch (_) {}
+      return true;
     }
   }
 
@@ -74,27 +116,28 @@ class DesktopNewWindow {
       if (entity is! Directory) continue;
       final name = path.basename(entity.path);
       if (!name.startsWith('window_')) continue;
-      final otherPid = int.tryParse(name.substring(7));
-      if (otherPid == null || otherPid == pid) continue;
-      if (_isPidAlive(otherPid)) continue;
+      if (name == 'window_$pid') continue;
+      if (_isWindowAlive(entity)) continue;
       try {
         entity.deleteSync(recursive: true);
       } catch (_) {}
     }
   }
 
-  static bool _isPidAlive(int targetPid) {
-    // 0x1000 = PROCESS_QUERY_LIMITED_INFORMATION
-    final handle = kernel32.OpenProcess(0x1000, false, targetPid);
-    if (handle == 0) return false;
-    kernel32.CloseHandle(handle);
-    return true;
-  }
-
   /// 窗口关闭时删除本窗口的临时存储目录
   static void cleanupStorage() {
     final dir = _storageDir;
     _storageDir = null;
+    final lock = _lockFile;
+    _lockFile = null;
+    if (lock != null) {
+      try {
+        lock.unlockSync();
+      } catch (_) {}
+      try {
+        lock.closeSync();
+      } catch (_) {}
+    }
     if (dir == null) return;
     try {
       final entity = Directory(dir);
