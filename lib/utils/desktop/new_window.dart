@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
+import 'package:win32/win32.dart' as kernel32;
 
 /// 多窗口：Windows 上以 `--new-window <url>` 启动新进程，直接打开指定视频。
 class DesktopNewWindow {
@@ -40,6 +41,7 @@ class DesktopNewWindow {
   static String? prepareStorage(String baseDir) {
     if (!isNewWindow) return null;
     try {
+      _pruneStaleWindows(Directory(baseDir));
       final dir = path.join(baseDir, 'window_$pid');
       final dirEntity = Directory(dir);
       if (dirEntity.existsSync()) {
@@ -64,6 +66,31 @@ class DesktopNewWindow {
     }
   }
 
+  /// 清理以前关掉的窗口残留的 `window_<pid>` 目录
+  /// （关窗时 WebView 数据可能还没释放，删不掉一部分）
+  static void _pruneStaleWindows(Directory baseDir) {
+    if (!baseDir.existsSync()) return;
+    for (final entity in baseDir.listSync()) {
+      if (entity is! Directory) continue;
+      final name = path.basename(entity.path);
+      if (!name.startsWith('window_')) continue;
+      final otherPid = int.tryParse(name.substring(7));
+      if (otherPid == null || otherPid == pid) continue;
+      if (_isPidAlive(otherPid)) continue;
+      try {
+        entity.deleteSync(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  static bool _isPidAlive(int targetPid) {
+    // 0x1000 = PROCESS_QUERY_LIMITED_INFORMATION
+    final handle = kernel32.OpenProcess(0x1000, false, targetPid);
+    if (handle == 0) return false;
+    kernel32.CloseHandle(handle);
+    return true;
+  }
+
   /// 窗口关闭时删除本窗口的临时存储目录
   static void cleanupStorage() {
     final dir = _storageDir;
@@ -71,9 +98,15 @@ class DesktopNewWindow {
     if (dir == null) return;
     try {
       final entity = Directory(dir);
-      if (entity.existsSync()) {
-        entity.deleteSync(recursive: true);
+      if (!entity.existsSync()) return;
+      for (final child in entity.listSync()) {
+        try {
+          child.deleteSync(recursive: true);
+        } catch (_) {}
       }
+      try {
+        entity.deleteSync();
+      } catch (_) {}
     } catch (_) {}
   }
 
