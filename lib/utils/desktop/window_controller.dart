@@ -100,6 +100,11 @@ class WindowController {
       case WindowUndockedEvent():
         break;
       case WindowScaleFactorChangedEvent():
+        break;
+      case WindowDismissRequestedEvent():
+        break;
+      case WindowModifiersChangedEvent():
+        break;
     }
   }
 

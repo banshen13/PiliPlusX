@@ -13,12 +13,14 @@ import 'package:PiliPlusX/http/loading_state.dart';
 import 'package:PiliPlusX/models/common/sponsor_block/skip_type.dart';
 import 'package:PiliPlusX/pages/common/slide/common_slide_page.dart';
 import 'package:PiliPlusX/pages/home/controller.dart';
+import 'package:PiliPlusX/pages/main/controller.dart';
 import 'package:PiliPlusX/pages/setting/models/model.dart';
 import 'package:PiliPlusX/pages/setting/widgets/slider_dialog.dart';
 import 'package:PiliPlusX/services/download/download_service.dart';
 import 'package:PiliPlusX/utils/accounts.dart';
 import 'package:PiliPlusX/utils/android/bindings.g.dart';
 import 'package:PiliPlusX/utils/desktop/window_controller.dart';
+import 'package:PiliPlusX/utils/extension/get_ext.dart';
 import 'package:PiliPlusX/utils/extension/num_ext.dart';
 import 'package:PiliPlusX/utils/feed_back.dart';
 import 'package:PiliPlusX/utils/filtering_text.dart';
@@ -227,6 +229,7 @@ List<SettingsModel> get extraSettings => [
     leading: Icon(Icons.beach_access_outlined),
     setKey: SettingBoxKey.disableLikeMsg,
     defaultVal: false,
+    onChanged: _onDisableLikeMsgChanged,
   ),
   const SwitchModel(
     title: '启用HTTP/2',
@@ -604,4 +607,8 @@ void _showCacheDialog(BuildContext context, VoidCallback setState) {
       ],
     ),
   );
+}
+
+void _onDisableLikeMsgChanged(bool value) {
+  Get.safeFind<MainController>()?.disableLikeMsg = value;
 }
