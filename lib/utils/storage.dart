@@ -9,6 +9,7 @@ import 'package:PiliPlusX/utils/accounts/account.dart';
 import 'package:PiliPlusX/utils/accounts/account_adapter.dart';
 import 'package:PiliPlusX/utils/accounts/account_type_adapter.dart';
 import 'package:PiliPlusX/utils/accounts/cookie_jar_adapter.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
 import 'package:PiliPlusX/utils/path_utils.dart';
 import 'package:PiliPlusX/utils/set_int_adapter.dart';
 import 'package:PiliPlusX/utils/storage_pref.dart';
@@ -66,9 +67,11 @@ abstract final class GStorage {
     ]);
 
     for (final account in Accounts.account.values) {
-      account
-        ..cookieJar.setBuvid3()
-        ..refreshTokenIfNeeded();
+      account.cookieJar.setBuvid3();
+      // 新窗口实例用的是复制出来的存储，不要触发 token 刷新，避免影响主窗口登录态
+      if (!DesktopNewWindow.isNewWindow) {
+        account.refreshTokenIfNeeded();
+      }
     }
 
     if (Pref.saveReply) {

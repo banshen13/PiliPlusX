@@ -1,19 +1,15 @@
-import 'dart:io';
-
 import 'package:PiliPlusX/common/style.dart';
 import 'package:PiliPlusX/common/widgets/badge.dart';
 import 'package:PiliPlusX/common/widgets/image/image_save.dart';
 import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlusX/common/widgets/progress_bar/video_progress_indicator.dart';
 import 'package:PiliPlusX/common/widgets/stat/stat.dart';
-import 'package:PiliPlusX/common/widgets/video_card/video_card_desktop_menu.dart';
 import 'package:PiliPlusX/common/widgets/video_popup_menu.dart';
 import 'package:PiliPlusX/http/search.dart';
 import 'package:PiliPlusX/models/horizontal_video_model.dart';
 import 'package:PiliPlusX/models_new/video/video_detail/dimension.dart';
 import 'package:PiliPlusX/utils/date_utils.dart';
 import 'package:PiliPlusX/utils/duration_utils.dart';
-import 'package:PiliPlusX/utils/id_utils.dart';
 import 'package:PiliPlusX/utils/page_utils.dart';
 import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,28 +34,9 @@ class VideoCardH extends StatelessWidget {
     cover: videoItem.cover,
   );
 
-  String? _newWindowUrl() {
-    if (videoItem.isLive == true) {
-      final roomId = videoItem.roomId;
-      if (roomId != null && roomId > 0) {
-        return 'bilibili://live/$roomId';
-      }
-      return null;
-    }
-    if (videoItem.bvid?.isNotEmpty == true) {
-      return 'bilibili://video/${videoItem.bvid}';
-    }
-    final aid = videoItem.aid;
-    if (aid != null && aid > 0) {
-      return 'bilibili://video/${IdUtils.av2bv(aid)}';
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final playUrl = _newWindowUrl();
     final progress = videoItem.progress;
     return Material(
       type: .transparency,
@@ -68,17 +45,7 @@ class VideoCardH extends StatelessWidget {
         children: [
           InkWell(
             onLongPress: onLongPress,
-            onSecondaryTap: PlatformUtils.isMobile || Platform.isWindows
-                ? null
-                : onLongPress,
-            onSecondaryTapDown: Platform.isWindows
-                ? (details) => showVideoCardDesktopMenu(
-                    context: context,
-                    globalPosition: details.globalPosition,
-                    playUrl: playUrl,
-                    onSaveCover: onLongPress,
-                  )
-                : null,
+            onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             onTap: onTap ?? () => pushVideoH(videoItem),
             child: Padding(
               padding: const .symmetric(

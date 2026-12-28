@@ -101,6 +101,13 @@ void main([List<String>? args]) async {
   MediaKit.ensureInitialized();
   DesktopNewWindow.init(args ?? const []);
   await _initAppPath();
+  if (DesktopNewWindow.isNewWindow) {
+    // 新窗口实例改用独立的存储目录副本，避免与主窗口的 Hive 文件锁冲突
+    final newStorageDir = DesktopNewWindow.prepareStorage(appSupportDirPath);
+    if (newStorageDir != null) {
+      appSupportDirPath = newStorageDir;
+    }
+  }
   try {
     await GStorage.init();
   } catch (e) {

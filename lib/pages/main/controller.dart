@@ -13,6 +13,7 @@ import 'package:PiliPlusX/pages/dynamics/controller.dart';
 import 'package:PiliPlusX/pages/home/controller.dart';
 import 'package:PiliPlusX/pages/mine/view.dart';
 import 'package:PiliPlusX/services/account_service.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
 import 'package:PiliPlusX/utils/extension/get_ext.dart';
 import 'package:PiliPlusX/utils/extension/iterable_ext.dart';
 import 'package:PiliPlusX/utils/feed_back.dart';
@@ -72,7 +73,7 @@ class MainController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    if (Pref.autoUpdate) {
+    if (Pref.autoUpdate && !DesktopNewWindow.isNewWindow) {
       Update.checkUpdate();
     }
 

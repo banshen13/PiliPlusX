@@ -2,6 +2,7 @@ import 'dart:async' show Timer;
 import 'dart:io' show Platform;
 
 import 'package:PiliPlusX/plugin/pl_player/controller.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
 import 'package:PiliPlusX/utils/desktop/tray_controller.dart';
 import 'package:PiliPlusX/utils/device_utils.dart';
 import 'package:PiliPlusX/utils/storage.dart';
@@ -154,6 +155,9 @@ class WindowController {
   Future<void> onClose() async {
     await GStorage.compact();
     await GStorage.close();
+    if (!persistWindowBounds) {
+      DesktopNewWindow.cleanupStorage();
+    }
     TrayController.instance.dispose();
     DeviceUtils.exitApp();
   }

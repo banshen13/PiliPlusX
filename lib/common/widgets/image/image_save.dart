@@ -1,3 +1,4 @@
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:PiliPlusX/common/style.dart';
@@ -6,10 +7,13 @@ import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlusX/common/widgets/selection_text.dart';
 import 'package:PiliPlusX/http/user.dart';
 import 'package:PiliPlusX/pages/common/publish/publish_route.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
+import 'package:PiliPlusX/utils/id_utils.dart';
 import 'package:PiliPlusX/utils/image_utils.dart';
 import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:PiliPlusX/utils/utils.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox, BoxHitTestResult;
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,6 +131,22 @@ void imageSaveDialog({
                         icon: const Icon(Icons.download),
                       ),
                     ],
+                    if (Platform.isWindows && (bvid?.isNotEmpty == true || aid is int))
+                      iconButton(
+                        iconSize: 18,
+                        tooltip: '在新窗口播放',
+                        onPressed: () async {
+                          final String url = bvid?.isNotEmpty == true
+                              ? 'bilibili://video/$bvid'
+                              : 'bilibili://video/${IdUtils.av2bv(aid as int)}';
+                          Get.back();
+                          final bool ok = await DesktopNewWindow.open(url);
+                          if (!ok) {
+                            SmartDialog.showToast('打开新窗口失败');
+                          }
+                        },
+                        icon: const Icon(Icons.open_in_new),
+                      ),
                   ],
                 ),
               ),
