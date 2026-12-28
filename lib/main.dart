@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:PiliPlusX/build_config.dart';
@@ -15,9 +16,12 @@ import 'package:PiliPlusX/services/account_service.dart';
 import 'package:PiliPlusX/services/download/download_service.dart';
 import 'package:PiliPlusX/services/logger.dart';
 import 'package:PiliPlusX/services/service_locator.dart';
+import 'package:PiliPlusX/utils/app_scheme.dart';
 import 'package:PiliPlusX/utils/cache_manager.dart';
 import 'package:PiliPlusX/utils/date_utils.dart';
 import 'package:PiliPlusX/utils/desktop/calc_window_position.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
+import 'package:PiliPlusX/utils/desktop/window_controller.dart';
 import 'package:PiliPlusX/utils/device_utils.dart';
 import 'package:PiliPlusX/utils/extension/core_palettes_ext.dart';
 import 'package:PiliPlusX/utils/extension/theme_ext.dart';
@@ -92,9 +96,10 @@ Future<void> _initAppPath() async {
   appSupportDirPath = (await getApplicationSupportDirectory()).path;
 }
 
-void main() async {
+void main([List<String>? args]) async {
   ScaledWidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
+  DesktopNewWindow.init(args ?? const []);
   await _initAppPath();
   try {
     await GStorage.init();
@@ -203,20 +208,35 @@ void main() async {
       final showTitleBar = Pref.showWindowTitleBar;
       // macOS 隐藏标题栏时改用 contentUnderTitleBar，保持窗口可拖动
       final useContentUnderTitleBar = Platform.isMacOS && !showTitleBar;
+      final isNewWindow = DesktopNewWindow.isNewWindow;
       window
         ..titleBarStyle = useContentUnderTitleBar || showTitleBar
             ? .normal
             : .hidden
         ..isWindowControlButtonsVisible = true
-        ..bounds = calcWindowBounds()
+        ..bounds = isNewWindow ? calcNewWindowBounds() : calcWindowBounds()
         ..minimumSize = DeviceUtils.desktopMinSize
         ..isVisibleInTaskbar = true
         ..title = Constants.appName;
       if (useContentUnderTitleBar) window.setContentUnderTitleBar(true);
-      if (Pref.isWindowMaximized) window.maximize();
-      void show([_]) => window
-        ..show()
-        ..focus();
+      if (isNewWindow) {
+        // 新窗口实例：不写回窗口位置/大小，关闭时不驻留托盘
+        WindowController.instance
+          ..persistWindowBounds = false
+          ..minimizeOnExit = false;
+      } else if (Pref.isWindowMaximized) {
+        window.maximize();
+      }
+      void show([_]) {
+        window
+          ..show()
+          ..focus();
+        final launchUrl = DesktopNewWindow.launchUrl;
+        if (launchUrl != null) {
+          DesktopNewWindow.launchUrl = null;
+          unawaited(_openNewWindowLaunchUrl(launchUrl));
+        }
+      }
       switch (WidgetsBinding.instance.schedulerPhase) {
         case .idle || .postFrameCallbacks:
           WidgetsBinding.instance.scheduleFrameCallback(show);
@@ -224,6 +244,28 @@ void main() async {
           WidgetsBinding.instance.addPostFrameCallback(show);
       }
     }
+  }
+}
+
+/// 新窗口实例启动后，等界面就绪再打开要播放的视频
+Future<void> _openNewWindowLaunchUrl(String url) async {
+  final deadline = DateTime.now().add(const Duration(seconds: 10));
+  while (Get.key.currentState == null && DateTime.now().isBefore(deadline)) {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
+  if (Get.key.currentState == null) {
+    if (kDebugMode) debugPrint('new window: navigator not ready, url=$url');
+    return;
+  }
+  await Future<void>.delayed(const Duration(milliseconds: 300));
+  try {
+    final ok = await PiliScheme.routePushFromUrl(url);
+    if (!ok) {
+      SmartDialog.showToast('无法打开链接：$url');
+    }
+  } catch (e) {
+    if (kDebugMode) debugPrint('new window open url error: $e');
+    SmartDialog.showToast('打开链接失败：$url');
   }
 }
 

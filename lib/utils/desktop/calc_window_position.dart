@@ -57,3 +57,46 @@ Offset calcWindowPosition(Size windowSize) {
     visibleStartY + ((visibleHeight / 2) - (windowSize.height / 2)),
   );
 }
+
+/// 新窗口（“在新窗口播放”）的窗口位置：相对主窗口偏移一小段，
+/// 并保证整个窗口落在所在显示器的工作区内。
+nativeapi.Rectangle calcNewWindowBounds() {
+  final base = calcWindowBounds();
+  final baseSize = base.size;
+  final center = Offset(
+    base.x + baseSize.width / 2,
+    base.y + baseSize.height / 2,
+  );
+  final displays = _displayManager.getAll();
+  final currentDisplay =
+      displays.firstWhereOrNull(
+        (display) => (display.position.toOffset() & display.size.toSize())
+            .contains(center),
+      ) ??
+      _displayManager.getPrimary();
+  if (currentDisplay == null) {
+    return base;
+  }
+  final workArea = currentDisplay.workArea.toRect();
+  const shift = 48.0;
+  var x = base.x + shift;
+  var y = base.y + shift;
+  if (x + baseSize.width > workArea.right) {
+    x = base.x - shift;
+  }
+  if (y + baseSize.height > workArea.bottom) {
+    y = base.y - shift;
+  }
+  if (x < workArea.left) {
+    x = workArea.left;
+  }
+  if (y < workArea.top) {
+    y = workArea.top;
+  }
+  return nativeapi.Rectangle(
+    x: x,
+    y: y,
+    width: baseSize.width,
+    height: baseSize.height,
+  );
+}

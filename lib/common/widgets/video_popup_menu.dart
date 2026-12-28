@@ -9,6 +9,7 @@ import 'package:PiliPlusX/pages/search/widgets/search_text.dart';
 import 'package:PiliPlusX/pages/video/ai_conclusion/view.dart';
 import 'package:PiliPlusX/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlusX/utils/accounts.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
 import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:PiliPlusX/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -55,6 +56,19 @@ class VideoPopupMenu extends StatelessWidget {
                     const Icon(CustomIcons.identifier_circle, size: 16),
                     () => Utils.copyText(videoItem.bvid!),
                   ),
+                  if (DesktopNewWindow.isSupported)
+                    _VideoCustomAction(
+                      '在新窗口播放',
+                      const Icon(Icons.open_in_new, size: 16),
+                      () async {
+                        final ok = await DesktopNewWindow.open(
+                          'bilibili://video/${videoItem.bvid}',
+                        );
+                        if (!ok) {
+                          SmartDialog.showToast('打开新窗口失败');
+                        }
+                      },
+                    ),
                   if (Accounts.main.isLogin)
                     _VideoCustomAction(
                       '稍后再看',

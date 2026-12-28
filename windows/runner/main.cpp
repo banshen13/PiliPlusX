@@ -8,7 +8,20 @@
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
-  if (SendAppLinkToInstance()) {
+  std::vector<std::string> command_line_arguments =
+      GetCommandLineArguments();
+
+  // --new-window：视频卡片右键“在新窗口播放”拉起的新进程，另开窗口，
+  // 不走单实例转发，也不前置已有窗口。
+  bool new_window = false;
+  for (const auto &arg : command_line_arguments) {
+    if (arg == "--new-window") {
+      new_window = true;
+      break;
+    }
+  }
+
+  if (!new_window && SendAppLinkToInstance()) {
     return EXIT_SUCCESS;
   }
 
@@ -28,9 +41,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // https://github.com/flutter/flutter/issues/191050
   // https://github.com/flutter/flutter/issues/191069
   project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);
-
-  std::vector<std::string> command_line_arguments =
-      GetCommandLineArguments();
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 

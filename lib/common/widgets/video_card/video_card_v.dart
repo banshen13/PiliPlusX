@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:PiliPlusX/common/style.dart';
 import 'package:PiliPlusX/common/widgets/badge.dart';
 import 'package:PiliPlusX/common/widgets/image/image_save.dart';
 import 'package:PiliPlusX/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlusX/common/widgets/stat/stat.dart';
+import 'package:PiliPlusX/common/widgets/video_card/video_card_desktop_menu.dart';
 import 'package:PiliPlusX/common/widgets/video_popup_menu.dart';
 import 'package:PiliPlusX/http/search.dart';
 import 'package:PiliPlusX/models/home/rcmd/result.dart';
@@ -79,6 +82,27 @@ class VideoCardV extends StatelessWidget {
     }
   }
 
+  String? _newWindowUrl() {
+    final goto = videoItem.goto;
+    if (goto == 'av') {
+      if (videoItem.bvid?.isNotEmpty == true) {
+        return 'bilibili://video/${videoItem.bvid}';
+      }
+      final aid = videoItem.aid;
+      if (aid != null) {
+        return 'bilibili://video/${IdUtils.av2bv(aid)}';
+      }
+      return null;
+    }
+    if (goto == 'bangumi') {
+      final epId = videoItem.param;
+      if (epId != null) {
+        return 'bilibili://pgc/season/ep/$epId';
+      }
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     void onLongPress() => imageSaveDialog(
@@ -86,6 +110,7 @@ class VideoCardV extends StatelessWidget {
       cover: videoItem.cover,
       bvid: videoItem.bvid,
     );
+    final playUrl = _newWindowUrl();
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -93,7 +118,17 @@ class VideoCardV extends StatelessWidget {
           child: InkWell(
             onTap: onPushDetail,
             onLongPress: onLongPress,
-            onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
+            onSecondaryTap: PlatformUtils.isMobile || Platform.isWindows
+                ? null
+                : onLongPress,
+            onSecondaryTapDown: Platform.isWindows
+                ? (details) => showVideoCardDesktopMenu(
+                    context: context,
+                    globalPosition: details.globalPosition,
+                    playUrl: playUrl,
+                    onSaveCover: onLongPress,
+                  )
+                : null,
             borderRadius: const .all(.circular(12)),
             child: Column(
               crossAxisAlignment: .start,

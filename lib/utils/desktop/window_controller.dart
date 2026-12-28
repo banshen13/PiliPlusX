@@ -34,6 +34,9 @@ class WindowController {
   late bool pauseOnMinimize = Pref.pauseOnMinimize;
   late bool isPlaying = false;
 
+  /// 是否把窗口位置/大小/最大化状态写回设置（新窗口实例不写，避免覆盖主窗口）
+  bool persistWindowBounds = true;
+
   void init() {
     assert(_window == null);
 
@@ -55,11 +58,13 @@ class WindowController {
       case WindowMinimizedEvent():
         break;
       case WindowMaximizedEvent():
-        windowMaximizedPref = _isMaximized = true;
+        _isMaximized = true;
+        if (persistWindowBounds) windowMaximizedPref = true;
         break;
       case WindowRestoredEvent():
         if (_isMaximized) {
-          windowMaximizedPref = _isMaximized = false;
+          _isMaximized = false;
+          if (persistWindowBounds) windowMaximizedPref = false;
         }
         break;
       case WindowMovedEvent():
@@ -104,6 +109,7 @@ class WindowController {
     if (PlPlayerController.instance?.updatePipBounds(window) ?? false) {
       return;
     }
+    if (!persistWindowBounds) return;
     final position = window.position;
     _setting.put(SettingBoxKey.windowPosition, [position.x, position.y]);
   }
@@ -114,6 +120,7 @@ class WindowController {
     if (PlPlayerController.instance?.updatePipBounds(window) ?? false) {
       return;
     }
+    if (!persistWindowBounds) return;
     final bounds = window.bounds;
     _setting.putAll({
       SettingBoxKey.windowSize: [bounds.width, bounds.height],

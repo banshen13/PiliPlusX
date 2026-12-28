@@ -11,6 +11,7 @@ import 'package:PiliPlusX/pages/home/view.dart';
 import 'package:PiliPlusX/pages/main/controller.dart';
 import 'package:PiliPlusX/utils/android/bindings.g.dart';
 import 'package:PiliPlusX/utils/app_scheme.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
 import 'package:PiliPlusX/utils/desktop/tray_controller.dart';
 import 'package:PiliPlusX/utils/desktop/window_controller.dart';
 import 'package:PiliPlusX/utils/extension/theme_ext.dart';
@@ -48,7 +49,9 @@ class _MainAppState extends PopScopeState<MainApp>
     }
     if (PlatformUtils.isDesktop) {
       WindowController.instance.init();
-      TrayController.instance.init();
+      if (!DesktopNewWindow.isNewWindow) {
+        TrayController.instance.init();
+      }
     }
     if (!Platform.isMacOS) {
       PiliScheme.init();
