@@ -62,10 +62,11 @@ Offset calcWindowPosition(Size windowSize) {
 /// 并保证整个窗口落在所在显示器的工作区内。
 nativeapi.Rectangle calcNewWindowBounds() {
   final base = calcWindowBounds();
-  final baseSize = base.size;
+  final baseWidth = base.width;
+  final baseHeight = base.height;
   final center = Offset(
-    base.x + baseSize.width / 2,
-    base.y + baseSize.height / 2,
+    base.x + baseWidth / 2,
+    base.y + baseHeight / 2,
   );
   final displays = _displayManager.getAll();
   final currentDisplay =
@@ -81,10 +82,10 @@ nativeapi.Rectangle calcNewWindowBounds() {
   const shift = 48.0;
   var x = base.x + shift;
   var y = base.y + shift;
-  if (x + baseSize.width > workArea.right) {
+  if (x + baseWidth > workArea.right) {
     x = base.x - shift;
   }
-  if (y + baseSize.height > workArea.bottom) {
+  if (y + baseHeight > workArea.bottom) {
     y = base.y - shift;
   }
   if (x < workArea.left) {
@@ -96,7 +97,7 @@ nativeapi.Rectangle calcNewWindowBounds() {
   return nativeapi.Rectangle(
     x: x,
     y: y,
-    width: baseSize.width,
-    height: baseSize.height,
+    width: baseWidth,
+    height: baseHeight,
   );
 }
