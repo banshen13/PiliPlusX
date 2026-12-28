@@ -1,6 +1,8 @@
 import 'dart:io' show Directory, File;
 
 import 'package:PiliPlusX/common/constants.dart';
+import 'package:PiliPlusX/utils/desktop/new_window.dart';
+import 'package:PiliPlusX/utils/path_utils.dart';
 import 'package:PiliPlusX/utils/platform_utils.dart';
 import 'package:PiliPlusX/utils/storage_pref.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
@@ -16,6 +18,11 @@ Future<Directory> _cacheDirectoryProvider() async {
     );
   }
   if (PlatformUtils.isDesktop) {
+    if (DesktopNewWindow.isNewWindow) {
+      // 新窗口实例：图片缓存放到自己的独立目录，
+      // 否则两个进程抢同一个缓存 Hive 的锁文件，新窗口启动会直接失败
+      return Directory(path.join(appSupportDirPath, 'image_cache'));
+    }
     return Directory(path.join(tmpDirPath, Constants.appName));
   }
   return Directory(tmpDirPath);
